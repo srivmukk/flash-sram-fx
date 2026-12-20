@@ -72,4 +72,18 @@ pytest -v
 python -m src.bench.roofline 
 ``` 
 
+## Architecture
+### Execution Call Graph
+
+```mermaid
+flowchart TD
+    Entry[Colab / CLI] --> Pytest[Test Suite]
+    Entry --> Bench[Roofline Profiler]
+    Pytest --> Pass[FX Graph Pass]
+    Pass -->|CUDA FP16| Kernels[Triton Kernels]
+    Pass -->|CPU Fallback| Eager[PyTorch Eager]
+    Bench --> Kernels
+    Bench --> Chart[Roofline PNG]
+```
+
 ## Copyright@2026 Mukkaysh Srivastav
