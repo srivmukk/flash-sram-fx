@@ -48,14 +48,14 @@ def _w4a16_gemv_kernel(
 
     acc = tl.zeros([BLOCK_K // 2], dtype=tl.float32)
     half_K = K // 2
-    half_block = BLOCK_K // 2
+    HALF_BLOCK: tl.constexpr = BLOCK_K // 2
     num_groups_per_row = K // group_size
 
     w_row_ptr = W_packed_ptr + row_idx * half_K
     s_row_ptr = Scales_ptr + row_idx * num_groups_per_row
 
-    for k_half_offset in range(0, half_K, half_block):
-        packed_cols = k_half_offset + tl.arange(0, half_block)
+    for k_half_offset in range(0, half_K, HALF_BLOCK):
+        packed_cols = k_half_offset + tl.arange(0, HALF_BLOCK)
         mask = packed_cols < half_K
 
         # Load packed uint8 weights (each byte holds 2 INT4 values)

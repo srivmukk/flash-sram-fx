@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 import torch.fx as fx
 
-
 class FusedRMSNormSiLUModule(nn.Module):
     def __init__(self, weight: torch.Tensor, eps: float = 1e-6):
         super().__init__()
