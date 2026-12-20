@@ -37,8 +37,8 @@ triton-fused-ops/
 2. Clone your repo and run the test & benchmark suite:
 
 ```bash
-git clone https://github.com/<your-username>/triton-fused-ops.git
-cd triton-fused-ops
+git clone https://github.com
+cd flash-sram-fx
 pip install -e ".[dev]"
 pytest -v
 python -m src.bench.roofline
